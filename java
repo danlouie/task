@@ -364,4 +364,153 @@ myCar = Car("Toyota", "Camry", 2022, 4)
 
 myCar.displayDetails()
 
+//task14
+
+abstract class abstractClass {
+    abstract void abstractMethod();
+
+    void concreteMethod() { // concrete methods are still allowed in abstract classes
+        System.out.println("This is a concrete method.");
+    }
+}
+
+class B extends abstractClass {
+    void abstractMethod() {
+        System.out.println("B's implementation of abstractMethod.");
+    }
+}
+
+class C extends abstractClass {
+    void abstractMethod() {
+        System.out.println("C's implementation of abstractMethod.");
+    }
+}
+
+public class Task14 {
+    public static void main(String args[]) {
+        B b = new B();
+        b.abstractMethod();
+        b.concreteMethod();
+
+        C c = new C();
+        c.abstractMethod();
+        c.concreteMethod();
+    }
+}
+
+//task15
+
+interface Shape {
+    double calculateArea();
+    double calculatePerimeter();
+}
+
+abstract class AbstractShape implements Shape {
+    String color;
+    double length;
+    double width;
+
+    AbstractShape(String color, double length, double width) {
+        this.color = color;
+        this.length = length;
+        this.width = width;
+    }
+}
+
+class Circle extends AbstractShape {
+    double radius;
+
+    Circle(String color, double radius) {
+        super(color, 0, 0); // length & width not needed for circle
+        this.radius = radius;
+    }
+
+    @Override
+    public double calculateArea() {
+        return Math.PI * radius * radius;
+    }
+
+    @Override
+    public double calculatePerimeter() {
+        return 2 * Math.PI * radius;
+    }
+}
+
+class Rectangle extends AbstractShape {
+
+    Rectangle(String color, double length, double width) {
+        super(color, length, width);
+    }
+
+    @Override
+    public double calculateArea() {
+        return length * width;
+    }
+
+    @Override
+    public double calculatePerimeter() {
+        return 2 * (length + width);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Circle circle = new Circle("Red", 5);
+        System.out.println("Circle Color: " + circle.color);
+        System.out.println("Circle Area: " + circle.calculateArea());
+        System.out.println("Circle Perimeter: " + circle.calculatePerimeter());
+
+        System.out.println();
+
+        Rectangle rectangle = new Rectangle("Blue", 4, 6);
+        System.out.println("Rectangle Color: " + rectangle.color);
+        System.out.println("Rectangle Area: " + rectangle.calculateArea());
+        System.out.println("Rectangle Perimeter: " + rectangle.calculatePerimeter());
+    }
+}
+
+//task16
+
+interface Animal {
+    boolean feed(boolean timeToEat);
+    void groom();
+    void pet();
+}
+
+class Gorilla implements Animal {
+
+    @Override
+    public boolean feed(boolean timeToEat) {
+        if (timeToEat) {
+            System.out.println("Feeding the gorilla...");
+            return true;
+        } else {
+            System.out.println("Not time to feed the gorilla yet.");
+            return false;
+        }
+    }
+
+    @Override
+    public void groom() {
+        System.out.println("Gorilla is grooming itself...");
+    }
+
+    @Override
+    public void pet() {
+        System.out.println("You try to pet the gorilla. Risky move!");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Gorilla g = new Gorilla();
+
+        g.feed(true);
+        g.feed(false);
+
+        g.groom();
+
+        g.pet();
+    }
+}
 
